@@ -14,7 +14,9 @@ def get_tokens_for_user(*, user: User) -> dict[str, str]:
     return {
         "refresh": str(refresh),
         "access":str(refresh.access_token),
-        "role": str(user.role)
+        "role": str(user.role),
+        "id": str(user.id),
+        "full_name": user.full_name,
     }
 
 def login_user(*, unique_id: str, password: str) -> Dict[str, str]:
