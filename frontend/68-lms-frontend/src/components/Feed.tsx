@@ -95,7 +95,6 @@ export default function ClassFeed() {
           {showPopup && (
             <FormPopup
               onClose={() => setShowPopup(false)}
-              onCreated={(createdClass) => setClasses((current) => [createdClass, ...current])}
             />
           )}
         </div>
