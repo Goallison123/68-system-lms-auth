@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import LoginHeader from "../components/Login/LoginHeader";
 import Footer from "../components/Footer";
+import { User, Eye, EyeClosed, Verified } from "lucide-react";
 
 type LoginResponse = {
     access: string;
@@ -161,7 +162,7 @@ export default function Login() {
                     <p className="mt-2 text-sm text-[#6b7280]">Enter your school-issued unique user ID to continue</p>
                     <form onSubmit={handleNextStep} className="mt-7 w-full space-y-5">
                         <div className="relative">
-                            {/* user outline icon will go here */}
+                            <User className="pointer-events-none absolute inset-y-3 left-3.5 flex items-center text-[#239b56]"></User>
                             <input
                                 type="text"
                                 value={uniqueID}
@@ -201,8 +202,9 @@ export default function Login() {
                     </div>
                     <div className="w-full rounded-2xl bg-white p-8 shadow-20px-10px-30px-rgba(0,0,0,0.06)">
                         <p className="text-center text-xs font-medium text-[#6b7280]">Unique ID</p>
-                        <div className="mt-2 flex items-center justify-between rounded-lg bg-[#f3f4f6] px-3.5 py-2.5">
-                            <span className="text-sm font-medium text-[#1f2937] tracking-wide">{uniqueID}</span>
+                        <div className="mt-2 flex items-ceter justify-between rounded-lg bg-[#f3f4f6] px-3.5 py-2.5">
+                            <Verified className="text-[#239b56]"></Verified>
+                            <span className="text-sm font-medium text-[#1f2937] tracking-wide ">{uniqueID}</span>
                             <button type="button" onClick={handleChangeId} 
                             className="
                             text-sm font-medium text-[#198f4b]
@@ -257,7 +259,7 @@ export default function Login() {
                                         hover:text-[#1f2937]
                                         cursor-pointer"
                                     >
-                                        {showPassword ? "Hide password" : "Show password"}
+                                        {showPassword ? <EyeClosed className="text-[#239b56]"></EyeClosed> : <Eye className="text-[#239b56]"></Eye>}
                                     </button>
                                 </div>
                                 {error && <p role="alert" className="text-left text-xs text-red-600">{error}</p>}

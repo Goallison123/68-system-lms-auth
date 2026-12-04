@@ -2,7 +2,8 @@ import ClassFeed from "../components/Feed";
 import { Header } from "../components/Header";
 import { Sidebar } from "../components/Sidebar";
 import Footer from "../components/Footer";
-import { ChevronRight, LayoutDashboard } from "lucide-react";
+import { ChevronRight, LayoutDashboard} from "lucide-react";
+import { Button } from "../components/Button";
 
 export default function Dashboard({role}: {role: string}) {
     return (
@@ -23,12 +24,15 @@ export default function Dashboard({role}: {role: string}) {
                                 <ChevronRight aria-hidden="true" size={14} />
                                 <span className="text-emerald-700">Dashboard</span>
                             </nav>
-                            <h1 className="mt-1 text-2xl font-semibold capitalize text-gray-900">
-                                {role} dashboard
-                            </h1>
+
                         </div>
                     </div>
-                    <ClassFeed />
+                    <div className="mb-6 flex justify-between">
+                        <div className="text-emerald-500 font-sans font-extrabold">
+                            <p>All about the day <span className="font-sans font-extrabold text-gray-700">{new Date().getDay().toLocaleString()} / {new Date().getMonth()} / {new Date().getFullYear()}</span></p>
+                        </div>
+                        <ClassFeed />
+                    </div>
                 </main>
             </div>
             <Footer />

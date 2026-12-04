@@ -5,6 +5,7 @@ from django.http import HttpResponse
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APIClient, APITestCase
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Class, School, Student, Teacher, User
 
@@ -398,3 +399,20 @@ class AccountWorkflowTests(APITestCase):
 
         self.assertEqual(response.status_code, 400)
         self.assertFalse(User.objects.filter(unique_id="STD-1234567").exists())
+
+    def test_refresh_returns_an_access_token(self):
+        user = User.objects.create_user(
+            unique_id="STD-0000005",
+            password="student-password",
+            full_name="Student User",
+            role="Student",
+        )
+
+        response = self.api_client.post(
+            reverse("token_refresh"),
+            {"refresh": str(RefreshToken.for_user(user))},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIsInstance(response.json().get("access"), str)

@@ -1,0 +1,2 @@
+## How are students going to be added to classes?
+Like, currently students can only see classes they belong to but the teacher can't add students to classes - Not yet implemented, maybe will need to implement it.

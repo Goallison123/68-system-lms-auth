@@ -1,28 +1,15 @@
 from typing import cast
 
 from django.shortcuts import get_object_or_404
-from rest_framework import serializers, status
+from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Class, Teacher, User
 from .selectors import get_classes_for_user
-from .serializers import InputSerializer
+from .serializers import AuthCredentialsSerializer, CreateClassSerializer
 from .services import login_user, register_user
-
-
-class CreateClassSerializer(serializers.Serializer):
-    title = serializers.CharField(max_length=15)
-    starts_at = serializers.DateTimeField()
-    ends_at = serializers.DateTimeField()
-
-    def validate(self, attrs):
-        if attrs["starts_at"] >= attrs["ends_at"]:
-            raise serializers.ValidationError(
-                {"ends_at": "The end date and time must be after the start date and time."}
-            )
-        return attrs
 
 
 class LoginView(APIView):
@@ -30,8 +17,8 @@ class LoginView(APIView):
 
     def post(self, request):
         serializer = cast(
-            InputSerializer,
-            InputSerializer(data=request.data, many=False),
+            AuthCredentialsSerializer,
+            AuthCredentialsSerializer(data=request.data, many=False),
         )
         serializer.is_valid(raise_exception=True)
         credentials = serializer.get_validated_input()
@@ -47,8 +34,8 @@ class RegisterView(APIView):
 
     def post(self, request):
         serializer = cast(
-            InputSerializer,
-            InputSerializer(data=request.data, many=False),
+            AuthCredentialsSerializer,
+            AuthCredentialsSerializer(data=request.data, many=False),
         )
         serializer.is_valid(raise_exception=True)
         credentials = serializer.get_validated_input()

@@ -17,7 +17,7 @@ type NavItem = {
     icon?: LucideIcon;
     badge?: string;
     roles?: Role[];
-    items?: { label: string; href: string; badge?: number; roles?: Role[] }[];
+    items?: { label: string; href: string; badge?: string; roles?: Role[] }[];
 };
 
 type NavItemDivider = { divider: true };
@@ -46,8 +46,8 @@ const routes: (NavItem | NavItemDivider)[] = [
         icon: School,
         href: "/classes",
         items: [
-            { label: "Calendar", badge: 18, href: "/classes/calendar" },
-            { label: "Students", badge: 8, href: "/classes/students", roles: ["admin"] },
+            { label: "Calendar", badge: new Date().getDate().toString(), href: "/classes/calendar" },
+            { label: "Students", badge: new Date().getDate().toString(), href: "/classes/students", roles: ["admin"] },
         ],
     },
     { divider: true },
@@ -61,7 +61,6 @@ const routes: (NavItem | NavItemDivider)[] = [
         label: "Settings",
         href: "/settings",
         icon: Settings,
-        roles: ["admin"],
     },
 ];
 
@@ -115,7 +114,7 @@ export function Sidebar({ role: roleProp }: SidebarProps = {}) {
                                                     className={`flex justify-between rounded-md px-3 py-2 ${activePath === subitemPath
                                                     ? "bg-emerald-50 text-emerald-600"
                                                     : ""}`}
-                                            >
+                                            >   
                                                 <span>{subitem.label}</span>
                                                 {subitem.badge !== undefined && <span>{subitem.badge}</span>}
                                             </Link>

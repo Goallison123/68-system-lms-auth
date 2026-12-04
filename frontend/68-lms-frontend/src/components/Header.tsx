@@ -23,8 +23,9 @@ export function Header() {
     return (
         <header className="flex h-16 w-full items-center justify-between border-b border-gray-200 bg-white px-6">
             <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-                    <p className="font-bold">68 SYSTEM LMS - {role}</p>
+                <div className="flex items-center justify-center text-emerald-700 text-2xl">
+                    <p className="font-bold">
+                        <span className="">68 SYSTEM LMS </span> - {role} Dashboard</p>
                 </div>
             </div>
             <nav className="hidden items-center gap-8 md:flex">

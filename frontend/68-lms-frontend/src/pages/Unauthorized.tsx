@@ -22,7 +22,7 @@ export function Unauthorized() {
       </div>
 
       {/* Moon */}
-      <div className="absolute -left-[350px] -top-[180px] h-[900px] w-[900px] rounded-full bg-gradient-to-br from-green-300 to-green-500 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+      <div className="absolute left-[350px] top-[180px] h-[900px] w-[900px] rounded-full bg-gradient-to-br from-green-300 to-green-500 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
         <div className="absolute left-[500px] top-[250px] h-[180px] w-[60px] rounded-full bg-gradient-to-r from-green-400 to-green-600 opacity-60" />
         <div className="absolute left-[280px] top-[500px] h-[90px] w-[90px] rounded-full bg-gradient-to-r from-green-400 to-green-600 opacity-50" />
         <div className="absolute left-[650px] top-[650px] h-[45px] w-[45px] rounded-full bg-gradient-to-r from-green-400 to-green-600 opacity-50" />

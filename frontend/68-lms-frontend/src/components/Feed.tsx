@@ -80,7 +80,6 @@ export default function ClassFeed() {
     <div className="min-h-screen bg-[#f3f6f4] p-6 font-sans text-[#1b3626]">
       <div className="mx-auto max-w-2xl">
         
-        {/* Top Bar */}
         <div className="mb-6 flex items-center justify-between">
           <h1 className="text-xl font-bold tracking-tight">Classes</h1>
           {isTeacher && (
@@ -99,7 +98,7 @@ export default function ClassFeed() {
           )}
         </div>
 
-        {/* Feed Container */}
+
         <div className="rounded-2xl border border-[#e2e8e4] bg-white p-5 shadow-sm">
           {loading ? (
             <div className="space-y-3">
@@ -118,7 +117,6 @@ export default function ClassFeed() {
                   key={item.id}
                   className="flex items-center justify-between py-4 first:pt-0 last:pb-0"
                 >
-                  {/* Left: Thumbnail + Minimal Info */}
                   <div className="flex items-center gap-4">
                     <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-[#e8efeb] font-bold text-[#16874b]">
                       {item.title.slice(0, 2).toUpperCase()}
@@ -137,7 +135,6 @@ export default function ClassFeed() {
                     </div>
                   </div>
 
-                  {/* Right: Action Button */}
                   <button
                     type="button"
                     onClick={() => handleOpenClass(item.id)}
