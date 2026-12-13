@@ -1,9 +1,11 @@
 import {
-    School,
-    PieChart,
-    Settings,
-    Radio,
-    Video,
+    ArrowBigDown,
+    ChartBar,
+    Settings2Icon,
+    ArrowBigUp,
+    Calendar1Icon,
+    BookAIcon,
+    GroupIcon,
     SquareKanbanPlus,
     type LucideIcon,
 } from "lucide-react";
@@ -30,37 +32,42 @@ const routes: (NavItem | NavItemDivider)[] = [
         icon: SquareKanbanPlus,
     },
     {
-        label: "My live streams",
-        href: "/streams",
-        icon: Radio,
-        roles: ["admin"],
+        label: "Books",
+        href: "/books",
+        icon: BookAIcon,
     },
     {
-        label: "Past recordings",
-        href: "/records",
-        icon: Video,
+        label: "Members",
+        href: "/member",
+        icon: GroupIcon,
     },
-    { divider: true },
     {
-        label: "Classes",
-        icon: School,
-        href: "/classes",
-        items: [
-            { label: "Calendar", badge: new Date().getDate().toString(), href: "/classes/calendar" },
-            { label: "Students", badge: new Date().getDate().toString(), href: "/classes/students", roles: ["admin"] },
-        ],
+        label: "Borrowing",
+        href: "/borrow",
+        icon: ArrowBigDown,
     },
-    { divider: true },
     {
-        label: "Reporting",
-        href: "/reporting",
-        icon: PieChart,
-        roles: ["admin"],
+        label: "Returns",
+        href: "/return",
+        icon: ArrowBigUp,
+    },
+     {
+        label: "Reservations",
+        href: "/reserved",
+        icon: Calendar1Icon,
+        roles: ["admin"]
+    },
+    {
+        label: "Reports",
+        href: "/reports",
+        icon: ChartBar,
+        roles: ["admin"]
     },
     {
         label: "Settings",
         href: "/settings",
-        icon: Settings,
+        icon: Settings2Icon,
+        roles: ["admin"]
     },
 ];
 

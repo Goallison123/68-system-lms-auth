@@ -77,7 +77,7 @@ export default function ClassFeed() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f3f6f4] p-6 font-sans text-[#1b3626]">
+    <div className="min-h-screen bg-[#f3f6f4] p-6 font-sans text-[#1b3626] rounded-r-2xl w-2xl">
       <div className="mx-auto max-w-2xl">
         
         <div className="mb-6 flex items-center justify-between">
