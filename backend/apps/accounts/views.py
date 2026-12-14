@@ -6,8 +6,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Class, Teacher, User
-from .selectors import get_classes_for_user
+from .models import Class, Teacher, User, Questions
+from .selectors import get_classes_for_user, get_questions
 from .serializers import AuthCredentialsSerializer, CreateClassSerializer
 from .services import login_user, register_user
 
@@ -87,3 +87,39 @@ class GetClassesView(APIView):
             {"id": classroom.id, "title": classroom.title},
             status=status.HTTP_201_CREATED,
         )
+
+class GetQuestionsAndOwner(APIView):
+        def get(self, request, class_id):
+            question_class = get_object_or_404(Questions, class_id=class_id)
+            if question_class.class_id != Questions.class_id:
+                return Response({
+                    "detail": "No class found for this request"
+                }, status=status.HTTP_204_NO_CONTENT)
+            questions = get_questions(class_id=class_id)
+
+            return Response(
+                {
+                    "question": questions
+                }
+            )
+
+        def post(self, request, class_id):
+            question_class = get_object_or_404(Questions, class_id=class_id)
+            if question_class.class_id != Questions.class_id:
+                return Response({
+                    "detail": "No class found for this request"
+                }, status=status.HTTP_204_NO_CONTENT)
+            serializer = CreateClassSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            question = Questions.objects.create(
+                class_id=question_class,
+                **serializer.validated_data,
+            )
+            return Response(
+                {
+                    "id": question.id,
+                    "question": question.question,
+                    "posted_by": question.user_id
+                },
+                status=status.HTTP_201_CREATED,
+            )

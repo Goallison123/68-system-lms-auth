@@ -2,7 +2,7 @@ from django.contrib import admin
 from django import forms
 from django.db import transaction
 
-from .models import Class, Messages, School, Student, Teacher, User, View
+from .models import Class, Messages, Questions, School, Student, Teacher, User, View
 
 
 class TeacherAdminForm(forms.ModelForm):
@@ -177,3 +177,4 @@ admin.site.register(Messages)
 admin.site.register(View)
 admin.site.register(School)
 admin.site.register(Class)
+admin.site.register(Questions)

@@ -13,23 +13,25 @@ Are we going to start with a monolith or microservices? Depending on the team si
 This about choosing some info that can be kept into the servers memory, localstorage, database, cache. Any event that can make a user loose something should be avoided by keeping the info in a parmanent storage else, use a temporary one.
 
 ### Step 4: Data modeling
-Think of what to store from the user -> Organize them into pieces -> Connect them
+Think of `what to store from the user -> Organize them into pieces -> Connect them`
 
 This is done by asking yourself: what will the users ask my app to do?. For example, in my notebook on 68 system LMS; it shows them as follows:
 
-`````
-For the student:
 
-__ Show me my classes
-__ Show me live classes from my classes
-__ Show me past streams from my classes
-__ Allow me to like class streams
-__ Allow me to take notes alongside the class
-__ Allow me to send a message and make replies during classes
-__ Allow me to ask a question during classes - This becomes a chapter on the stream (a special feature of my LMS)
-__ Show me my classes feed
-__ Show me my profile
-`````
+------
+For the student
+-------
+| What they I want to do |
+| --- |
+| Show me my classes |
+| Show me live classes from my classes |
+| Show me past streams from my classes |
+| Allow me to like class streams |
+| Allow me to take notes alongside the class |
+| Allow me to send a message and make replies during classes |
+| Allow me to ask a question during classes - This becomes a chapter on the stream (a special feature of my LMS) |
+| Show me my classes feed |
+| Show me my profile |
 
 ---
 Note that on replaying, events re-occur in their order by time but messages and disabled

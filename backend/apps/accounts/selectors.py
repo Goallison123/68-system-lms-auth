@@ -1,5 +1,5 @@
 from typing import Optional
-from .models import Class, Teacher, User
+from .models import Class, Teacher, User, Questions
 
 
 def get_user_by_unique_id(*, unique_id: str) -> Optional[User]:
@@ -19,3 +19,14 @@ def get_classes_for_user(*, user_id: str) -> list[Class]:
     elif user and user.role == "Admin":
         return list(Class.objects.all())
     return []
+
+
+def get_questions(*, class_id: str):
+    questions = Questions.objects.filter(class_id=class_id)
+    
+    for question in questions:
+        if class_id == Questions.class_id:
+            return ({"Question": questions,
+                     "Posted_by": Questions.user_id,
+                     })
+        return []
